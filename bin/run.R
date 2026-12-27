@@ -39,9 +39,11 @@ stdout <- capture.output(testout <- test_file(test_slug, reporter = "list")) # R
 invisible(compiler::enableJIT(0))
 stdout <- substring(paste(stdout, collapse = "\n"), 1, 500)                  # Trim stdout
 
+features <- list(tests = list("results_per_test", "task_ids"))
+
 json_list <- list(
   status = "pass",
-  version = 3
+  features = features
 )
 
 get_name <- function(test_name) { # takes a string of test name
